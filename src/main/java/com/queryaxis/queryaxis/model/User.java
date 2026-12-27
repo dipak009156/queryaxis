@@ -1,5 +1,6 @@
 package com.queryaxis.queryaxis.model;
 
+import com.queryaxis.queryaxis.service.EmailNormalizer;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -55,4 +56,16 @@ public class User {
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
+
+
+    public void setEmail(String email) {
+        this.email = EmailNormalizer.normalize(email);
+    }
+
+    @PrePersist
+    @PreUpdate
+    private void normalizeFields() {
+        this.email = EmailNormalizer.normalize(this.email);
+    }
 }
+
